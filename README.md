@@ -1,107 +1,107 @@
 # FolioBill
 
-FolioBill 是一款面向自由职业者与独立工作室的多语言发票生成与收款追踪工具。支持实时排版与税费计算、A4 打印、一键导出 PDF、按状态（草稿 / 已发送 / 已付款）按币种汇总追踪账单，并可选通过 Firebase 实现跨设备云端同步。
+FolioBill is a multilingual freelance invoice generator and payment tracker built for independent professionals and small studios. It features live calculation and print-ready previewing, one-click PDF export, multi-currency tracking across Draft, Sent, and Paid statuses, and optional Firebase cloud synchronization.
 
-## 核心功能
+## Features
 
-- **双栏工作台（Invoice Studio）**：左侧表单编辑客户信息、收款方资料、服务明细行（数量 / 单价 / 金额）、折扣（百分比或固定金额）、自定义税费标签与税率，右侧实时呈现可打印的发票视图。
-- **19 个国家/地区税制预设**：一键切换不同国家或地区的默认货币、文档语言、税费标签（如增值税、營業稅、消費税、부가가치세、VAT、GST、MwSt.、TVA、IVA 等）及税号格式示例，同时支持自定义任意国家的币种与税费名称。
-- **11 种语言与 RTL 排版支持**：支持 `English`、`简体中文`、`繁體中文`、`日本語`、`한국어`、`Español`、`Français`、`Deutsch`、`Português`、`Italiano` 及 `العربية`（自动切换 RTL 从右到左排版），界面语言与单张发票文档语言可独立设置。
-- **18 种常用货币格式化**：涵盖 `USD`、`CNY`、`HKD`、`TWD`、`EUR`、`GBP`、`JPY`、`KRW`、`SGD`、`CAD`、`AUD`、`CHF`、`BRL`、`MXN`、`INR`、`AED`、`THB`、`MYR`（其中 `JPY` / `KRW` 自动按零小数位格式展示）。
-- **PDF 导出与直接打印**：内置基于 `html2canvas-pro` 与 `jspdf` 的前端 PDF 导出，支持中文、日文、韩文、阿拉伯文等字符清晰渲染，并配有 `@media print` 专属打印样式。
-- **账单追踪看板（Invoice Tracker）**：按 **Draft（草稿）**、**Sent（已发送）**、**Paid（已付款）** 与多币种分别汇总统计收款与待收金额，支持快速搜索、状态切换、复制开票、编辑与直接导出单行 PDF。
-- **本地离线优先 + 可选云端同步**：未登录状态下自动使用 `localStorage` 本地保存并预置多语言示例账单（含中国大陆 `CNY` 与中国台湾 `TWD` 中文示例）；登录 Google 账号后通过 Firebase Auth + Firestore 安全同步至云端。
-- **站内 SEO 与静态托管就绪**：支持多语言动态更新 `<title>`、`<meta name="description">`、OpenGraph / Twitter 社交卡片、JSON-LD 结构化数据，并包含 `public/_redirects`、`public/_headers`、`public/robots.txt` 与 `public/sitemap.xml`。
+- **Split-Pane Invoice Studio**: Edit client details, sender info, line items (quantity, rate, line totals), discounts (percentage or fixed amount), and customizable tax labels and rates on the left while viewing a live, print-ready invoice sheet on the right.
+- **19 Country & Tax Presets**: Quickly switch regional presets for the US, China Mainland, Hong Kong, Taiwan, Singapore, Japan, South Korea, the UK, Germany, France, Spain, Italy, Switzerland, Canada, Australia, Brazil, Mexico, India, and the UAE—automatically setting default currency, document language, tax label (Sales Tax, VAT, GST, MwSt., TVA, IVA, Consumption Tax, Business Tax, ISS), tax rate, and tax ID placeholder format—or enter fully custom settings for any other country.
+- **11 Languages with RTL Support**: Supports English, Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-TW`), Japanese, Korean, Spanish, French, German, Portuguese, Italian, and Arabic (with automatic right-to-left layout direction). Interface language and per-invoice document language can be configured independently.
+- **18 Supported Currencies**: Formats amounts accurately across `USD`, `CNY`, `HKD`, `TWD`, `EUR`, `GBP`, `JPY`, `KRW`, `SGD`, `CAD`, `AUD`, `CHF`, `BRL`, `MXN`, `INR`, `AED`, `THB`, and `MYR` (with zero-decimal formatting for `JPY` and `KRW`).
+- **PDF Export & Print Layout**: Exports multi-language invoice sheets directly to PDF via `html2canvas-pro` and `jspdf`, paired with dedicated `@media print` styling for clean A4/Letter browser printing.
+- **Invoice Status Tracker**: Aggregates Draft, Sent, and Paid totals per currency, with status filtering, search by invoice number or client, inline status updates, invoice duplication, and per-row PDF export.
+- **Offline-First Storage & Optional Cloud Sync**: Persists data immediately in `localStorage` with multi-language sample invoices included out of the box, and syncs across devices via Google Sign-In with Firebase Authentication and Cloud Firestore.
+- **Built-In SEO & Static Hosting Readiness**: Dynamically updates `<title>`, `<meta name="description">`, OpenGraph/Twitter share cards, and JSON-LD structured data by view and language, and includes `public/_redirects`, `public/_headers`, `public/robots.txt`, and `public/sitemap.xml`.
 
-## 技术栈
+## Tech Stack
 
-- **前端框架**：React 19 + TypeScript + Vite 8
-- **样式方案**：Tailwind CSS v4（`@tailwindcss/vite`）+ Lucide Icons
-- **PDF 导出**：`html2canvas-pro` + `jspdf`
-- **云端数据与认证**：Firebase Authentication + Cloud Firestore
-- **测试工具**：Node.js 内置 `node:test`（通过 `tsx` 运行）
+- **Frontend**: React 19, TypeScript, Vite 8
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`), Lucide Icons
+- **PDF Generation**: `html2canvas-pro`, `jspdf`
+- **Auth & Database**: Firebase Authentication, Cloud Firestore
+- **Testing**: Node.js built-in test runner (`node:test`) via `tsx`
 
-## 目录结构
+## Project Structure
 
 ```text
 .
-├── index.html                  # HTML 入口与 SEO / OpenGraph / JSON-LD 元数据
+├── index.html                  # HTML entry with SEO, OpenGraph, and JSON-LD metadata
 ├── public/
-│   ├── favicon.svg             # 应用图标
-│   ├── robots.txt              # 搜索引擎爬虫配置
-│   ├── sitemap.xml             # 站点地图
-│   ├── _redirects              # Cloudflare Pages SPA 路由重写规则
-│   └── _headers                # 安全响应头与静态资源缓存策略
+│   ├── favicon.svg             # Application icon
+│   ├── robots.txt              # Search crawler directives
+│   ├── sitemap.xml             # XML sitemap
+│   ├── _redirects              # SPA fallback routing rule for Cloudflare Pages
+│   └── _headers                # Security headers and cache-control rules
 ├── src/
-│   ├── App.tsx                 # 主应用状态管理、语言切换与云同步入口
+│   ├── App.tsx                 # Main workspace shell, language switcher, and sync state
 │   ├── components/
-│   │   ├── InvoiceEditor.tsx   # 发票编辑表单（国家预设、明细行、折扣与税费）
-│   │   ├── InvoicePreview.tsx  # 实时打印/导出级发票预览（含 RTL 支持）
-│   │   ├── InvoiceTracker.tsx  # 多币种账单状态追踪看板与筛选表格
-│   │   └── ErrorBoundary.tsx   # 全局错误边界
+│   │   ├── InvoiceEditor.tsx   # Form editor for invoice details, presets, items, and tax
+│   │   ├── InvoicePreview.tsx  # Live print/PDF invoice sheet with RTL support
+│   │   ├── InvoiceTracker.tsx  # Multi-currency KPI cards, filters, and invoice table
+│   │   └── ErrorBoundary.tsx   # Top-level React error boundary
 │   ├── services/
-│   │   ├── firebase.ts         # Firebase 初始化与用户发票读写接口
-│   │   └── pdfExport.ts        # PDF 导出服务
+│   │   ├── firebase.ts         # Firebase initialization and Firestore CRUD helpers
+│   │   └── pdfExport.ts        # Client-side PDF rendering service
 │   ├── types/
-│   │   └── invoice.ts          # 发票、语言、币种与汇总统计类型定义
+│   │   └── invoice.ts          # TypeScript types for invoices, languages, and summaries
 │   └── utils/
-│       ├── countries.ts        # 19 个国家/税制预设与 18 种货币列表
-│       ├── i18n.ts             # 11 种语言的界面与发票文本字典
-│       ├── invoiceMath.ts      # 行项目、折扣、税费、多币种汇总及校验逻辑
-│       ├── invoiceMath.test.ts # 核心计算、预设、i18n 与 SEO 单元测试
-│       ├── seedInvoices.ts     # 默认多语言示例发票数据（含简/繁中文示例）
-│       └── seo.ts              # 按视图与语言同步页面 SEO 元数据
-├── firestore.rules             # Firestore 用户隔离与字段级安全规则
-├── firebase-blueprint.json     # Firestore 数据结构与约束蓝图
+│       ├── countries.ts        # 19 country/tax presets and 18 supported currencies
+│       ├── i18n.ts             # UI and invoice document translations for 11 languages
+│       ├── invoiceMath.ts      # Line-item math, totals, currency breakdown, and validation
+│       ├── invoiceMath.test.ts # Unit tests for math, presets, i18n, and SEO metadata
+│       ├── seedInvoices.ts     # Initial sample invoices across multiple regions
+│       └── seo.ts              # Dynamic document title and meta tag synchronization
+├── firestore.rules             # User-scoped Firestore security rules
+├── firebase-blueprint.json     # Firestore data schema blueprint
 └── package.json
 ```
 
-## 本地开发与校验
+## Getting Started
 
-### 1. 安装依赖
+### 1. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 2. 启动开发服务器
+### 2. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-默认监听 `http://localhost:3000`。
+The development server listens on `http://localhost:3000`.
 
-### 3. 运行单元测试、类型检查与构建
+### 3. Run Tests, Type-Checking, and Production Build
 
 ```bash
-# 运行核心数学计算、国家预设、i18n 与 SEO 单元测试
+# Run unit tests for calculations, presets, translations, and SEO metadata
 npx tsx --test src/utils/invoiceMath.test.ts
 
-# TypeScript 类型检查
+# Run TypeScript type-checking
 npm run lint
 
-# 生产环境构建（输出至 dist/）
+# Build production bundle into dist/
 npm run build
 ```
 
-## 部署到 Cloudflare Pages
+## Deploying to Cloudflare Pages via GitHub
 
-本项目为纯静态单页应用（SPA），`public/_redirects` 与 `public/_headers` 已预先配置好路由回退与安全头，可直接通过 GitHub 接入 Cloudflare Pages：
+FolioBill compiles into a static single-page application (`dist/`) and includes `public/_redirects` and `public/_headers` for Cloudflare Pages compatibility:
 
-1. 将代码推送至你的 GitHub 仓库。
-2. 登录 Cloudflare Dashboard，进入 **Workers & Pages** → **Create** → **Pages** → **Connect to Git**。
-3. 选择仓库后配置构建参数：
-   - **Framework preset**：`Vite`（或 `None`）
-   - **Build command**：`npm run build`
-   - **Build output directory**：`dist`
-4. 点击 **Save and Deploy** 完成部署。
+1. Push this repository to GitHub.
+2. Open the Cloudflare Dashboard and go to **Workers & Pages** -> **Create** -> **Pages** -> **Connect to Git**.
+3. Select your repository and configure the build settings:
+   - **Framework preset**: `Vite` (or `None`)
+   - **Build command**: `npm run build`
+   - **Build output directory**: `dist`
+4. Click **Save and Deploy**.
 
-### 部署后常见检查项
+### Post-Deployment Checklist
 
-- **Firebase Authorized Domains**：如需在生产域名下使用 Google 登录与 Firestore 云同步，请前往 Firebase Console → **Authentication** → **Settings** → **Authorized domains**，将你的 `*.pages.dev` 或自定义域名加入授权列表。
-- **站点地图域名替换**：发布到正式域名后，建议将 `public/sitemap.xml` 与 `public/robots.txt` 中的站点地址更新为你的实际生产域名。
+- **Firebase Authorized Domains**: If you use Google Sign-In and Cloud Firestore sync on a deployed domain, add your `*.pages.dev` or custom domain under Firebase Console -> **Authentication** -> **Settings** -> **Authorized domains**.
+- **Sitemap & Robots URLs**: Update the base domain inside `public/sitemap.xml` and `public/robots.txt` to match your live production URL.
 
-## 免责声明
+## Disclaimer
 
-本工具生成的商业发票（Commercial Invoice）适用于自由职业请款、海外客户结算及常规项目对账。若您所在国家或地区要求通过官方税务平台开具法定电子发票（如中国大陆增值税专用发票 / 数电发票），仍需以当地税务系统开具的凭证为准。
+FolioBill generates commercial invoices intended for freelance billing, international client settlements, and general project bookkeeping. If your jurisdiction mandates issuing government-certified e-invoices through an official tax authority portal, please continue to submit official filings through your local tax system.
