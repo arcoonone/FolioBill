@@ -1,0 +1,155 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidLanguage(lang) {
+      return lang is string && lang in ['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'it', 'ar'];
+    }
+
+    function isValidStatus(status) {
+      return status is string && status in ['draft', 'sent', 'paid'];
+    }
+
+    function isValidDiscountType(dtype) {
+      return dtype is string && dtype in ['percent', 'fixed'];
+    }
+
+    function isValidProfile(data, userId) {
+      return data.keys().hasAll(['userId', 'businessName', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId', 'businessName', 'senderName', 'senderEmail', 'senderPhone',
+          'senderAddress', 'taxId', 'defaultCurrency', 'defaultLanguage', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid
+        && data.userId.size() <= 128
+        && data.businessName is string && data.businessName.size() <= 120
+        && (!('senderName' in data) || (data.senderName is string && data.senderName.size() <= 120))
+        && (!('senderEmail' in data) || (data.senderEmail is string && data.senderEmail.size() <= 160))
+        && (!('senderPhone' in data) || (data.senderPhone is string && data.senderPhone.size() <= 50))
+        && (!('senderAddress' in data) || (data.senderAddress is string && data.senderAddress.size() <= 300))
+        && (!('taxId' in data) || (data.taxId is string && data.taxId.size() <= 60))
+        && (!('defaultCurrency' in data) || (data.defaultCurrency is string && data.defaultCurrency.size() <= 10))
+        && (!('defaultLanguage' in data) || isValidLanguage(data.defaultLanguage))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInvoice(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'invoiceNumber', 'status', 'language', 'currency',
+          'issueDate', 'dueDate', 'clientName', 'discountType',
+          'discountValue', 'taxRate', 'items', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'invoiceNumber', 'status', 'language', 'countryCode', 'currency',
+          'issueDate', 'dueDate', 'senderName', 'senderEmail', 'senderPhone',
+          'senderAddress', 'senderTaxId', 'clientName', 'clientCompany',
+          'clientEmail', 'clientAddress', 'discountType', 'discountValue',
+          'taxRate', 'taxLabel', 'notes', 'paymentTerms', 'accentColor', 'items',
+          'createdAt', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid
+        && data.userId.size() <= 128
+        && data.invoiceNumber is string && data.invoiceNumber.size() >= 1 && data.invoiceNumber.size() <= 40
+        && isValidStatus(data.status)
+        && isValidLanguage(data.language)
+        && (!('countryCode' in data) || (data.countryCode is string && data.countryCode.size() <= 16))
+        && data.currency is string && data.currency.size() >= 1 && data.currency.size() <= 10
+        && data.issueDate is string && data.issueDate.size() <= 20
+        && data.dueDate is string && data.dueDate.size() <= 20
+        && (!('senderName' in data) || (data.senderName is string && data.senderName.size() <= 120))
+        && (!('senderEmail' in data) || (data.senderEmail is string && data.senderEmail.size() <= 160))
+        && (!('senderPhone' in data) || (data.senderPhone is string && data.senderPhone.size() <= 50))
+        && (!('senderAddress' in data) || (data.senderAddress is string && data.senderAddress.size() <= 300))
+        && (!('senderTaxId' in data) || (data.senderTaxId is string && data.senderTaxId.size() <= 60))
+        && data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120
+        && (!('clientCompany' in data) || (data.clientCompany is string && data.clientCompany.size() <= 120))
+        && (!('clientEmail' in data) || (data.clientEmail is string && data.clientEmail.size() <= 160))
+        && (!('clientAddress' in data) || (data.clientAddress is string && data.clientAddress.size() <= 300))
+        && isValidDiscountType(data.discountType)
+        && data.discountValue is number && data.discountValue >= 0 && data.discountValue <= 100000000
+        && data.taxRate is number && data.taxRate >= 0 && data.taxRate <= 100
+        && (!('taxLabel' in data) || (data.taxLabel is string && data.taxLabel.size() <= 40))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && (!('paymentTerms' in data) || (data.paymentTerms is string && data.paymentTerms.size() <= 400))
+        && (!('accentColor' in data) || (data.accentColor is string && data.accentColor.size() <= 20))
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 50
+        && data.items[0] is map
+        && data.items[0].keys().hasOnly(['id', 'description', 'quantity', 'rate'])
+        && data.items[0].id is string && data.items[0].id.size() <= 64
+        && data.items[0].description is string && data.items[0].description.size() <= 300
+        && data.items[0].quantity is number && data.items[0].quantity >= 0
+        && data.items[0].rate is number && data.items[0].rate >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/profile/{profileId} {
+      allow get: if isValidId(userId) && isValidId(profileId) && isOwner(userId);
+      allow list: if isValidId(userId) && isOwner(userId) && existing().userId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(profileId) && isOwner(userId)
+        && isValidProfile(incoming(), userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isValidId(profileId) && isOwner(userId)
+        && isValidProfile(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'businessName', 'senderName', 'senderEmail', 'senderPhone',
+          'senderAddress', 'taxId', 'defaultCurrency', 'defaultLanguage', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isValidId(profileId) && isOwner(userId);
+    }
+
+    match /users/{userId}/invoices/{invoiceId} {
+      allow get: if isValidId(userId) && isValidId(invoiceId) && isOwner(userId);
+      allow list: if isValidId(userId) && isOwner(userId) && existing().userId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(invoiceId) && isOwner(userId)
+        && isValidInvoice(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isValidId(invoiceId) && isOwner(userId)
+        && isValidInvoice(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Status transition (Draft / Sent / Paid)
+          (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+          // Action 2: Full invoice edit
+          (incoming().diff(existing()).affectedKeys().hasOnly([
+            'invoiceNumber', 'status', 'language', 'countryCode', 'currency', 'issueDate', 'dueDate',
+            'senderName', 'senderEmail', 'senderPhone', 'senderAddress', 'senderTaxId',
+            'clientName', 'clientCompany', 'clientEmail', 'clientAddress',
+            'discountType', 'discountValue', 'taxRate', 'taxLabel', 'notes', 'paymentTerms',
+            'accentColor', 'items', 'updatedAt'
+          ]))
+        );
+      allow delete: if isValidId(userId) && isValidId(invoiceId) && isOwner(userId);
+    }
+  }
+}

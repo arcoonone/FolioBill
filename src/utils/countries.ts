@@ -1,0 +1,211 @@
+import type { CurrencyCode, LanguageCode } from '../types/invoice';
+
+export interface CountryPreset {
+  code: string;
+  name: string;
+  currency: CurrencyCode;
+  language: LanguageCode;
+  taxLabel: string;
+  defaultTaxRate: number;
+  taxIdExample: string;
+}
+
+export const SUPPORTED_CURRENCIES: CurrencyCode[] = [
+  'USD',
+  'CNY',
+  'HKD',
+  'TWD',
+  'EUR',
+  'GBP',
+  'JPY',
+  'KRW',
+  'SGD',
+  'CAD',
+  'AUD',
+  'CHF',
+  'BRL',
+  'MXN',
+  'INR',
+  'AED',
+  'THB',
+  'MYR',
+];
+
+export const COUNTRY_PRESETS: CountryPreset[] = [
+  {
+    code: 'US',
+    name: 'United States (USD)',
+    currency: 'USD',
+    language: 'en',
+    taxLabel: 'Sales Tax',
+    defaultTaxRate: 0,
+    taxIdExample: 'US-EIN 84-2910482',
+  },
+  {
+    code: 'CN',
+    name: '中国大陆 · China Mainland (CNY)',
+    currency: 'CNY',
+    language: 'zh-CN',
+    taxLabel: '增值税',
+    defaultTaxRate: 6,
+    taxIdExample: '91110105MA01XXXXXX',
+  },
+  {
+    code: 'HK',
+    name: '香港 · Hong Kong (HKD)',
+    currency: 'HKD',
+    language: 'zh-TW',
+    taxLabel: 'Tax',
+    defaultTaxRate: 0,
+    taxIdExample: 'BR 12345678',
+  },
+  {
+    code: 'TW',
+    name: '台灣 · Taiwan (TWD)',
+    currency: 'TWD',
+    language: 'zh-TW',
+    taxLabel: '營業稅',
+    defaultTaxRate: 5,
+    taxIdExample: '統一編號 83920145',
+  },
+  {
+    code: 'SG',
+    name: 'Singapore · 新加坡 (SGD)',
+    currency: 'SGD',
+    language: 'en',
+    taxLabel: 'GST',
+    defaultTaxRate: 9,
+    taxIdExample: 'UEN 202612345K',
+  },
+  {
+    code: 'JP',
+    name: '日本 · Japan (JPY)',
+    currency: 'JPY',
+    language: 'ja',
+    taxLabel: '消費税',
+    defaultTaxRate: 10,
+    taxIdExample: 'T1234567890123',
+  },
+  {
+    code: 'KR',
+    name: '대한민국 · South Korea (KRW)',
+    currency: 'KRW',
+    language: 'ko',
+    taxLabel: '부가가치세',
+    defaultTaxRate: 10,
+    taxIdExample: '123-45-67890',
+  },
+  {
+    code: 'GB',
+    name: 'United Kingdom · 英国 (GBP)',
+    currency: 'GBP',
+    language: 'en',
+    taxLabel: 'VAT',
+    defaultTaxRate: 20,
+    taxIdExample: 'GB123456789',
+  },
+  {
+    code: 'DE',
+    name: 'Deutschland · 德国 (EUR)',
+    currency: 'EUR',
+    language: 'de',
+    taxLabel: 'MwSt.',
+    defaultTaxRate: 19,
+    taxIdExample: 'DE312456789',
+  },
+  {
+    code: 'FR',
+    name: 'France · 法国 (EUR)',
+    currency: 'EUR',
+    language: 'fr',
+    taxLabel: 'TVA',
+    defaultTaxRate: 20,
+    taxIdExample: 'FR82123456789',
+  },
+  {
+    code: 'ES',
+    name: 'España · 西班牙 (EUR)',
+    currency: 'EUR',
+    language: 'es',
+    taxLabel: 'IVA',
+    defaultTaxRate: 21,
+    taxIdExample: 'ESB12345678',
+  },
+  {
+    code: 'IT',
+    name: 'Italia · 意大利 (EUR)',
+    currency: 'EUR',
+    language: 'it',
+    taxLabel: 'IVA',
+    defaultTaxRate: 22,
+    taxIdExample: 'IT12345678901',
+  },
+  {
+    code: 'CH',
+    name: 'Schweiz · 瑞士 (CHF)',
+    currency: 'CHF',
+    language: 'de',
+    taxLabel: 'MWST',
+    defaultTaxRate: 8.1,
+    taxIdExample: 'CHE-123.456.789 MWST',
+  },
+  {
+    code: 'CA',
+    name: 'Canada · 加拿大 (CAD)',
+    currency: 'CAD',
+    language: 'en',
+    taxLabel: 'GST/HST',
+    defaultTaxRate: 5,
+    taxIdExample: 'BN 123456789RT0001',
+  },
+  {
+    code: 'AU',
+    name: 'Australia · 澳大利亚 (AUD)',
+    currency: 'AUD',
+    language: 'en',
+    taxLabel: 'GST',
+    defaultTaxRate: 10,
+    taxIdExample: 'ABN 12 345 678 901',
+  },
+  {
+    code: 'BR',
+    name: 'Brasil · 巴西 (BRL)',
+    currency: 'BRL',
+    language: 'pt',
+    taxLabel: 'ISS',
+    defaultTaxRate: 5,
+    taxIdExample: 'CNPJ 12.345.678/0001-90',
+  },
+  {
+    code: 'MX',
+    name: 'México · 墨西哥 (MXN)',
+    currency: 'MXN',
+    language: 'es',
+    taxLabel: 'IVA',
+    defaultTaxRate: 16,
+    taxIdExample: 'RFC XAXX010101000',
+  },
+  {
+    code: 'IN',
+    name: 'India · 印度 (INR)',
+    currency: 'INR',
+    language: 'en',
+    taxLabel: 'GST',
+    defaultTaxRate: 18,
+    taxIdExample: 'GSTIN 27ABCDE1234F1Z5',
+  },
+  {
+    code: 'AE',
+    name: 'UAE · 阿联酋 (AED)',
+    currency: 'AED',
+    language: 'ar',
+    taxLabel: 'ضريبة القيمة المضافة',
+    defaultTaxRate: 5,
+    taxIdExample: 'TRN 100123456789003',
+  },
+];
+
+export function getCountryPreset(code?: string): CountryPreset | undefined {
+  if (!code) return undefined;
+  return COUNTRY_PRESETS.find((c) => c.code === code);
+}

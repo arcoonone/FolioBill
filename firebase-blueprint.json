@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "SenderProfile": {
+      "title": "SenderProfile",
+      "description": "Default freelancer business details and preferences saved per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "businessName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "senderName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "senderEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "senderPhone": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "senderAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "taxId": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "defaultCurrency": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "defaultLanguage": {
+          "type": "string",
+          "enum": ["en", "zh-CN", "zh-TW", "ja", "ko", "es", "fr", "de", "pt", "it", "ar"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "businessName", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "A freelance invoice record with client details, line items, discounts, tax, and status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "sent", "paid"]
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "zh-CN", "zh-TW", "ja", "ko", "es", "fr", "de", "pt", "it", "ar"]
+        },
+        "countryCode": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "currency": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "issueDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "senderName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "senderEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "senderPhone": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "senderAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "senderTaxId": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "clientCompany": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "clientEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "clientAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "discountType": {
+          "type": "string",
+          "enum": ["percent", "fixed"]
+        },
+        "discountValue": {
+          "type": "number"
+        },
+        "taxRate": {
+          "type": "number"
+        },
+        "taxLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "paymentTerms": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "accentColor": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "items": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "invoiceNumber",
+        "status",
+        "language",
+        "currency",
+        "issueDate",
+        "dueDate",
+        "clientName",
+        "discountType",
+        "discountValue",
+        "taxRate",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/SenderProfile" },
+      "description": "Private sender business profile owned by a user."
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "User-owned freelance invoices with line items, totals config, and status."
+    }
+  }
+}

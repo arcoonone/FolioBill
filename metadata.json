@@ -1,0 +1,8 @@
+{
+  "name": "FolioBill",
+  "description": "Freelance invoice generator and payment tracker with live print-ready preview, PDF export, and multi-language support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
